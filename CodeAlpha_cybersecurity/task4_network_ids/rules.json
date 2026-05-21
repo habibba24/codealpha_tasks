@@ -1,0 +1,124 @@
+{
+  "rules": [
+    {
+      "id": "IDS-001",
+      "name": "Port Scan Detection",
+      "enabled": true,
+      "severity": "HIGH",
+      "description": "Single source IP connecting to many different destination ports in a short time window",
+      "threshold": 15,
+      "window_seconds": 10
+    },
+    {
+      "id": "IDS-002",
+      "name": "SYN Flood Detection",
+      "enabled": true,
+      "severity": "CRITICAL",
+      "description": "Excessive SYN packets from one source — possible DoS/DDoS attack",
+      "threshold": 50,
+      "window_seconds": 5
+    },
+    {
+      "id": "IDS-003",
+      "name": "ICMP Flood Detection",
+      "enabled": true,
+      "severity": "HIGH",
+      "description": "Excessive ICMP Echo Requests from one source — possible ping flood",
+      "threshold": 30,
+      "window_seconds": 5
+    },
+    {
+      "id": "IDS-004",
+      "name": "SSH Brute Force Detection",
+      "enabled": true,
+      "severity": "HIGH",
+      "description": "Repeated connection attempts to SSH port 22 — possible brute force",
+      "threshold": 10,
+      "window_seconds": 30
+    },
+    {
+      "id": "IDS-005",
+      "name": "FTP Brute Force Detection",
+      "enabled": true,
+      "severity": "MEDIUM",
+      "description": "Repeated connection attempts to FTP port 21",
+      "threshold": 10,
+      "window_seconds": 30
+    },
+    {
+      "id": "IDS-006",
+      "name": "HTTP SQL Injection Attempt",
+      "enabled": true,
+      "severity": "CRITICAL",
+      "description": "SQL injection patterns detected in HTTP request URI or payload",
+      "patterns": ["union select", "' or '1'='1", "' or 1=1", "drop table", "insert into", "'; --", "exec(", "xp_cmdshell", "benchmark(", "sleep("]
+    },
+    {
+      "id": "IDS-007",
+      "name": "HTTP XSS Attempt",
+      "enabled": true,
+      "severity": "HIGH",
+      "description": "Cross-site scripting patterns detected in HTTP request",
+      "patterns": ["<script", "javascript:", "onerror=", "onload=", "alert(", "document.cookie", "eval(", "src=http", "<iframe"]
+    },
+    {
+      "id": "IDS-008",
+      "name": "HTTP Path Traversal Attempt",
+      "enabled": true,
+      "severity": "HIGH",
+      "description": "Directory traversal patterns detected in HTTP request path",
+      "patterns": ["../", "..\\", "%2e%2e%2f", "%2e%2e/", "..%2f", "/etc/passwd", "/etc/shadow", "\\windows\\system32"]
+    },
+    {
+      "id": "IDS-009",
+      "name": "ARP Spoofing Detection",
+      "enabled": true,
+      "severity": "CRITICAL",
+      "description": "IP-to-MAC mapping changed — possible ARP poisoning / Man-in-the-Middle attack"
+    },
+    {
+      "id": "IDS-010",
+      "name": "Telnet Usage Detection",
+      "enabled": true,
+      "severity": "MEDIUM",
+      "description": "Connection to Telnet port 23 — insecure plaintext protocol in use"
+    },
+    {
+      "id": "IDS-011",
+      "name": "DNS Amplification Detection",
+      "enabled": true,
+      "severity": "HIGH",
+      "description": "Unusually large DNS response — possible DNS amplification attack",
+      "min_size_bytes": 1000
+    },
+    {
+      "id": "IDS-012",
+      "name": "Suspicious Payload Strings",
+      "enabled": true,
+      "severity": "HIGH",
+      "description": "Known malicious strings detected in packet payload",
+      "patterns": ["/bin/sh", "/bin/bash", "cmd.exe", "powershell", "nc -e", "ncat", "wget http", "curl http", "base64_decode", "chmod 777"]
+    },
+    {
+      "id": "IDS-013",
+      "name": "Null Port Scan (TCP Null)",
+      "enabled": true,
+      "severity": "HIGH",
+      "description": "TCP packet with no flags set — used for stealthy OS fingerprinting"
+    },
+    {
+      "id": "IDS-014",
+      "name": "XMAS Scan Detection",
+      "enabled": true,
+      "severity": "HIGH",
+      "description": "TCP packet with FIN+PSH+URG flags — XMAS scan for OS fingerprinting"
+    }
+  ],
+  "response": {
+    "auto_block": false,
+    "block_duration_seconds": 300,
+    "max_alerts_per_ip_per_minute": 5,
+    "write_block_script": true,
+    "block_script_path": "blocked_ips.sh"
+  }
+}
